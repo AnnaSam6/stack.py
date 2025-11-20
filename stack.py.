@@ -22,35 +22,47 @@ class Stack:
         return len(self.items)
 
 
-def is_balanced(brackets):
+def is_balanced(brackets_string):
+    """
+    Проверяет сбалансированность скобок в строке
+    """
     stack = Stack()
-    pairs = {'(': ')', '[': ']', '{': '}'}
+    opening_brackets = "([{"
+    closing_brackets = ")]}"
+    bracket_pairs = {')': '(', ']': '[', '}': '{'}
     
-    for char in brackets:
-        if char in pairs:
+    for char in brackets_string:
+        if char in opening_brackets:
             stack.push(char)
-        elif char in pairs.values():
+        elif char in closing_brackets:
             if stack.is_empty():
                 return "Несбалансированно"
-            if pairs[stack.pop()] != char:
+            
+            last_opening = stack.pop()
+            if bracket_pairs[char] != last_opening:
                 return "Несбалансированно"
     
     return "Сбалансированно" if stack.is_empty() else "Несбалансированно"
 
 
-# ТЕСТИРОВАНИЕ
+# Тестирование
 if __name__ == "__main__":
-    # Тесты из задания
+    # Тест стека
+    s = Stack()
+    s.push(1)
+    s.push(2)
+    print(s.pop())  # 2
+    print(s.peek()) # 1
+    
+    # Тест скобок
     test_cases = [
         "(((([{}]))))",
         "[([])((([[[]]])))]{()}",
         "{{[()]}}",
         "}{}",
-        "{{[(])]}}", 
+        "{{[(])]}}",
         "[[{())}]"
     ]
     
-    print("Результаты проверки:")
     for test in test_cases:
-        result = is_balanced(test)
-        print(f"'{test}' -> {result}")
+        print(f"'{test}' -> {is_balanced(test)}")
