@@ -1,0 +1,68 @@
+class Stack:
+    def __init__(self):
+        self.items = []
+    
+    def is_empty(self):
+        return len(self.items) == 0
+    
+    def push(self, item):
+        self.items.append(item)
+    
+    def pop(self):
+        if self.is_empty():
+            raise IndexError("Stack is empty")
+        return self.items.pop()
+    
+    def peek(self):
+        if self.is_empty():
+            raise IndexError("Stack is empty")
+        return self.items[-1]
+    
+    def size(self):
+        return len(self.items)
+
+
+def is_balanced(brackets_string):
+    """
+    Проверяет сбалансированность скобок в строке
+    """
+    stack = Stack()
+    opening_brackets = "([{"
+    closing_brackets = ")]}"
+    bracket_pairs = {')': '(', ']': '[', '}': '{'}
+    
+    for char in brackets_string:
+        if char in opening_brackets:
+            stack.push(char)
+        elif char in closing_brackets:
+            if stack.is_empty():
+                return "Несбалансированно"
+            
+            last_opening = stack.pop()
+            if bracket_pairs[char] != last_opening:
+                return "Несбалансированно"
+    
+    return "Сбалансированно" if stack.is_empty() else "Несбалансированно"
+
+
+# Тестирование
+if __name__ == "__main__":
+    # Тест стека
+    s = Stack()
+    s.push(1)
+    s.push(2)
+    print(s.pop())  # 2
+    print(s.peek()) # 1
+    
+    # Тест скобок
+    test_cases = [
+        "(((([{}]))))",
+        "[([])((([[[]]])))]{()}",
+        "{{[()]}}",
+        "}{}",
+        "{{[(])]}}",
+        "[[{())}]"
+    ]
+    
+    for test in test_cases:
+        print(f"'{test}' -> {is_balanced(test)}")
